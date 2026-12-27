@@ -83,3 +83,30 @@ test('CLI oversize file fails before processing',()=>pair((d,a,b)=>{
   const r=run(['--format=json',a,b],d);
   assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).code,'size-limit');
 }));
+
+test('CLI JSON format returns structured usage errors independent of option order',()=>{
+  for(const args of [
+    ['--format=json'],
+    ['--unknown-SYNTHETIC_PRIVATE','--format=json'],
+    ['--format=json','--limit=NaN','a','b'],
+    ['--limit=0','a','b','--format=json'],
+    ['--format=json','a','b','c']
+  ]){
+    const r=run(args);
+    assert.equal(r.status,2);
+    assert.equal(r.stderr,'');
+    const result=JSON.parse(r.stdout);
+    assert.equal(result.status,'error');
+    assert.equal(result.input,'arguments');
+    assert.equal(result.code,'usage');
+    assert.ok(!r.stdout.includes('SYNTHETIC_PRIVATE'));
+  }
+});
+test('CLI format flag after end of options is a literal path',()=>pair((d,a,b)=>{
+  writeFileSync(join(d,'--format=json'),'{}');writeFileSync(b,'{}');
+  const r=run(['--','--format=json','b.json'],d);
+  assert.equal(r.status,0);assert.match(r.stdout,/^MATCH:/);
+  const invalid=run(['--','--format=json'],d);
+  assert.equal(invalid.status,2);assert.equal(invalid.stdout,'');
+  assert.match(invalid.stderr,/^ERROR:/);
+}));
