@@ -1,0 +1,6 @@
+{
+  "retry": {"count": "3", "delays": [1, 2, 3]},
+  "endpoint": "https://other.example.invalid",
+  "auth": {"enabled": false},
+  "debug": false
+}

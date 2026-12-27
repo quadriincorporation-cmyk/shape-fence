@@ -1,0 +1,5 @@
+{
+  "endpoint": "https://example.invalid",
+  "auth": {"enabled": true, "token": "synthetic-example"},
+  "retry": {"count": 3, "delays": [1, 2]}
+}
