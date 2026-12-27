@@ -1,0 +1,11 @@
+{
+  "name": "shape-fence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline, value-free JSON and JSONC structure comparison for configuration drift checks",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "dependencies": {}
+}
