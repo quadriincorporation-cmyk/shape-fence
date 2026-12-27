@@ -29,7 +29,7 @@ Exit status: **0** matching shape; **1** structural differences; **2** malformed
 | Flag | Purpose |
 | --- | --- |
 | `--jsonc` | Allow comments and trailing commas in both files. |
-| `--format=json` | Machine-readable result for CI or scripts. |
+| `--format=json` | Machine-readable result for CI or scripts, including argument errors. |
 | `--hide-paths` | Suppress JSON pointers and member names from diagnostics. Input filenames are never printed. |
 | `--limit=N` | Cap recorded differences (1–1000, default 100), while counting all differences. |
 | `--help` / `--version` | Usage / version. |
