@@ -66,25 +66,31 @@ function report(result, json) {
   if (result.truncated) console.log('Showing '+result.differences.length+' of '+result.total+' differences.');
 }
 function main(args) {
-  let json=false, jsonc=false, hidePaths=false, endOptions=false, limit=100;
+  const end = args.indexOf('--');
+  const json = args.slice(0, end === -1 ? args.length : end).includes('--format=json');
+  let jsonc=false, hidePaths=false, endOptions=false, limit=100;
   const files=[];
+  function usageError(message) {
+    if (json) report({status:'error',input:'arguments',code:'usage',message},true);
+    else console.error('ERROR: '+message);
+    return 2;
+  }
   for (const arg of args) {
     if (!endOptions && arg==='--') { endOptions=true; continue; }
     if (!endOptions && arg==='--help') { console.log(HELP); return 0; }
     if (!endOptions && arg==='--version') { console.log(VERSION); return 0; }
     if (!endOptions && arg==='--jsonc') { jsonc=true; continue; }
     if (!endOptions && arg==='--hide-paths') { hidePaths=true; continue; }
-    if (!endOptions && arg==='--format=json') { json=true; continue; }
+    if (!endOptions && arg==='--format=json') { continue; }
     if (!endOptions && arg.startsWith('--limit=')) {
-      if (!/^[0-9]+$/.test(arg.slice(8))) { console.error('ERROR: invalid difference limit.'); return 2; }
+      if (!/^[0-9]+$/.test(arg.slice(8))) { return usageError('invalid difference limit.'); }
       limit=Number(arg.slice(8)); continue;
     }
-    if (!endOptions && arg.startsWith('-')) { console.error('ERROR: unknown option; use --help.'); return 2; }
+    if (!endOptions && arg.startsWith('-')) { return usageError('unknown option; use --help.'); }
     files.push(arg);
   }
   if (files.length !== 2 || !Number.isSafeInteger(limit) || limit<1 || limit>1000) {
-    console.error('ERROR: expected two file paths and a valid limit; use --help.');
-    return 2;
+    return usageError('expected two file paths and a valid limit; use --help.');
   }
   const shapes=[];
   for (let i=0;i<2;i++) {
